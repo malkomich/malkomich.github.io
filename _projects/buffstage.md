@@ -2,6 +2,7 @@
 layout: project
 title: Buffstage
 summary: An app to find where your favorite movies and TV shows were filmed. Browse filming locations on a map and submit new scenes with photos.
+image: /assets/img/projects/buffstage.jpg
 order: 3
 stack:
   - Flutter

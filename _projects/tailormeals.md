@@ -2,6 +2,7 @@
 layout: project
 title: TailorMeals
 summary: A personalized meal planning app. It starts with a nutrition onboarding flow and builds weekly meal plans with recipes tailored to each user.
+image: /assets/img/projects/tailormeals.jpg
 order: 1
 stack:
   - Flutter

@@ -2,6 +2,7 @@
 layout: project
 title: StemSplitter
 summary: A macOS desktop app that separates any audio track into stems, such as vocals, drums and bass, using neural AI. Everything runs on your own machine.
+image: /assets/img/projects/stemsplitter.jpg
 order: 2
 stack:
   - Python

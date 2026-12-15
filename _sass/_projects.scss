@@ -1,118 +1,385 @@
 // The theme red gives 3.96:1 with white text; this shade reaches WCAG AA (4.5:1).
 $projectAccent: darken($themeColor, 6%);
+$pjSurface: rgba(255, 255, 255, 0.05);
+$pjLine: rgba(255, 255, 255, 0.12);
+$pjInk: #f2f2f2;
+$pjMuted: #b8b8b8;
 
-.projects-page,
-.project-page {
-  @include center(rem(960px));
-  text-align: left;
+@mixin pj-full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
 
+// Shared resets so the global list, heading and paragraph rules do not leak in.
+@mixin pj-reset {
   h1,
   h2,
+  h3,
   p,
   ul {
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+}
+
+.projects-showcase,
+.project-page {
+  @include pj-full-bleed;
+  @include pj-reset;
+  background: radial-gradient(circle at 10% 0%, rgba(255, 10, 22, 0.14), transparent 42%), $primaryDark;
+  color: $pjInk;
+  text-align: left;
+  padding-bottom: rem(72px);
+
+  .eyebrow {
+    color: $themeColor;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: rem(13px);
+    font-weight: 700;
+    margin-bottom: rem(8px);
+  }
+
+  h1 {
+    color: #fff;
+    font-size: rem(48px);
+    line-height: 1.1;
+    margin-bottom: rem(12px);
+  }
+
+  h2 {
+    color: #fff;
+    font-size: rem(26px);
+    margin-bottom: rem(16px);
+  }
+}
+
+// Listing page
+.projects-showcase {
+  // Pull the dark panel up over the spacer the page layout leaves below the header.
+  margin-top: rem(-32px);
+  padding-top: rem(64px);
+
+  .projects-inner {
+    max-width: rem(1080px);
+    margin: 0 auto;
+    padding: 0 rem(20px);
   }
 
   .projects-intro {
-    color: #666;
-    margin: 0 0 rem(30px);
+    color: $pjMuted;
+    font-size: rem(18px);
+    line-height: 1.6;
+    max-width: rem(640px);
+  }
+
+  .projects-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(14px);
+    margin-top: rem(28px);
+
+    li {
+      background: $pjSurface;
+      border: 1px solid $pjLine;
+      border-radius: 12px;
+      padding: rem(16px) rem(20px);
+      min-width: rem(160px);
+    }
+
+    strong {
+      display: block;
+      color: #fff;
+      font-size: rem(32px);
+      line-height: 1;
+    }
+
+    span {
+      color: $pjMuted;
+      font-size: rem(14px);
+    }
   }
 
   .projects-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: rem(20px);
+    gap: rem(24px);
+    margin-top: rem(44px);
 
     @include media(">=sm") {
       grid-template-columns: repeat(2, 1fr);
     }
   }
+}
 
-  .project-card {
-    border: 1px solid $lightGray;
-    border-radius: 6px;
-    padding: rem(20px);
-    display: flex;
-    flex-direction: column;
-    text-align: left;
+// Card: image background, dark gradient, semi-transparent body.
+.projects-showcase .project-card,
+.project-page .project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: rem(400px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid $pjLine;
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 
-    h2 {
-      margin: 0 0 rem(8px);
-      text-align: left;
-      width: 100%;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--project-image) center top / cover no-repeat;
+    transition: transform 0.6s ease;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.1) 0%, rgba(20, 20, 20, 0.55) 45%, rgba(20, 20, 20, 0.94) 100%);
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(255, 10, 22, 0.6);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+    &::before {
+      transform: scale(1.05);
     }
+  }
 
-    p {
-      margin: 0 0 rem(12px);
-      text-align: left;
+  .project-card-body {
+    background: rgba(20, 20, 20, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid $pjLine;
+    padding: rem(22px) rem(22px) rem(20px);
+  }
+
+  .project-badge {
+    display: inline-block;
+    background: $projectAccent;
+    color: #fff;
+    font-size: rem(11px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: rem(3px) rem(10px);
+    margin-bottom: rem(10px);
+  }
+
+  h2 {
+    font-size: rem(26px);
+    margin-bottom: rem(8px);
+
+    a {
+      color: #fff;
+      text-decoration: none;
+
+      // The title link covers the whole card; other links stay above it.
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
     }
+  }
+
+  .project-card-summary {
+    color: #d6d6d6;
+    line-height: 1.6;
+    margin-bottom: rem(14px);
   }
 
   .project-card-links {
-    margin: auto 0 0;
     display: flex;
-    gap: rem(16px);
+    flex-wrap: wrap;
+    gap: rem(18px);
+    margin-top: rem(14px);
     font-weight: bold;
 
     a {
+      position: relative;
+      z-index: 1;
       color: $projectAccent;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
     }
+  }
+}
+
+// Card grid, shared by the listing page and the "More projects" block
+.project-more .projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(24px);
+  margin-top: rem(24px);
+
+  @include media(">=sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Shared chips
+.projects-showcase .project-tags,
+.project-page .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(6px);
+  list-style: none;
+
+  li {
+    font-size: rem(12px);
+    color: #e6e6e6;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid $pjLine;
+    border-radius: 999px;
+    padding: rem(3px) rem(10px);
+  }
+}
+
+// Detail page
+.project-page {
+  margin-top: rem(-32px);
+
+  .project-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: rem(460px);
+    display: flex;
+    align-items: flex-end;
+    background-image:
+      linear-gradient(90deg, rgba(20, 20, 20, 0.96) 0%, rgba(20, 20, 20, 0.78) 48%, rgba(20, 20, 20, 0.3) 100%),
+      linear-gradient(180deg, rgba(20, 20, 20, 0.1) 0%, $primaryDark 100%),
+      var(--project-image);
+    background-size: cover;
+    background-position: center top;
+    border-bottom: 1px solid $pjLine;
+  }
+
+  .project-hero-inner {
+    width: 100%;
+    max-width: rem(1080px);
+    margin: 0 auto;
+    padding: rem(56px) rem(20px) rem(40px);
   }
 
   .project-back {
-    margin: 0 0 rem(12px);
-    font-size: rem(14px);
+    margin-bottom: rem(20px);
+
+    a {
+      color: #fff;
+      text-decoration: none;
+    }
   }
 
   .project-summary {
-    margin: 0 0 rem(20px);
-    font-size: rem(18px);
-    color: #666;
+    font-size: rem(19px);
+    line-height: 1.6;
+    color: #e6e6e6;
+    max-width: rem(720px);
   }
 
   .project-actions {
     display: flex;
     flex-wrap: wrap;
     gap: rem(12px);
-    margin: 0 0 rem(30px);
+    margin-top: rem(24px);
   }
 
   .project-button {
     display: inline-block;
-    padding: rem(10px) rem(18px);
+    padding: rem(11px) rem(20px);
     background: $projectAccent;
     color: #fff;
-    border-radius: 4px;
+    border: 2px solid $projectAccent;
+    border-radius: 6px;
+    font-weight: 700;
     text-decoration: none;
+
+    &.project-button-outline {
+      background: transparent;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: #fff;
+      color: $projectAccent;
+      border-color: #fff;
+    }
+  }
+
+  .project-body {
+    max-width: rem(1080px);
+    margin: 0 auto;
+    padding: rem(16px) rem(20px) 0;
+  }
+
+  .project-section {
+    margin-top: rem(44px);
   }
 
   .project-highlights {
-    margin: 0 0 rem(30px);
-    padding-left: rem(20px);
-    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(12px);
+    list-style: none;
+
+    @include media(">=sm") {
+      grid-template-columns: repeat(2, 1fr);
+    }
 
     li {
-      margin-bottom: rem(6px);
+      position: relative;
+      background: $pjSurface;
+      border: 1px solid $pjLine;
+      border-radius: 12px;
+      padding: rem(16px) rem(18px) rem(16px) rem(40px);
+      line-height: 1.6;
+      color: #e6e6e6;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: rem(18px);
+        top: rem(24px);
+        width: rem(8px);
+        height: rem(8px);
+        border-radius: 50%;
+        background: $themeColor;
+      }
     }
   }
 
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: rem(6px);
-    list-style: none;
-    margin: 0 0 rem(12px);
-    padding: 0;
-    max-width: none;
+  .project-about {
+    color: #d6d6d6;
+    line-height: 1.75;
+    font-size: rem(17px);
 
-    li {
-      font-size: rem(13px);
-      background: $lightGray;
-      border-radius: 4px;
-      padding: rem(3px) rem(8px);
+    p {
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      margin: 0 0 rem(14px);
     }
+  }
+
+  .project-more {
+    border-top: 1px solid $pjLine;
+    padding-top: rem(40px);
   }
 }

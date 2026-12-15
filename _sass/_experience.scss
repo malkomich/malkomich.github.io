@@ -1,55 +1,250 @@
-.experience {
-  margin-top: rem(40px);
+// Dark, full-width panel that matches the home page palette.
+$xpSurface: rgba(255, 255, 255, 0.05);
+$xpLine: rgba(255, 255, 255, 0.12);
+$xpInk: #f2f2f2;
+$xpMuted: #b8b8b8;
 
-  @include media(">=sm") {
-    @include center(rem(800px));
-  }
-}
+.experience-section {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: rem(56px);
+  padding: rem(64px) rem(20px) rem(72px);
+  background: radial-gradient(circle at 90% 0%, rgba(255, 10, 22, 0.12), transparent 40%), $primaryDark;
+  color: $xpInk;
+  text-align: left;
 
-.experience-timeline {
-  list-style: none;
-  padding: 0;
-  border-left: 2px solid $lightGray;
-  margin-left: rem(6px);
-}
-
-.experience-job {
-  position: relative;
-  padding: 0 0 rem(24px) rem(24px);
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: rem(-7px);
-    top: rem(6px);
-    width: rem(12px);
-    height: rem(12px);
-    border-radius: 50%;
-    background: $themeColor;
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    text-align: left;
   }
 
-  h3 {
-    margin-bottom: rem(6px);
-
-    span {
-      font-weight: normal;
-      color: #666;
-    }
+  .experience-inner {
+    max-width: rem(960px);
+    margin: 0 auto;
   }
 
-  p {
+  .experience-eyebrow {
+    color: $themeColor;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: rem(13px);
+    font-weight: 700;
     margin-bottom: rem(8px);
   }
 
-  ul {
-    margin: 0;
-    padding-left: rem(20px);
-    max-width: none;
+  h2 {
+    color: #fff;
+    font-size: rem(40px);
+    line-height: 1.15;
+    margin-bottom: rem(12px);
   }
-}
 
-.experience-job .experience-period {
-  font-size: rem(14px);
-  color: #999;
-  margin-bottom: rem(4px);
+  .experience-headline {
+    font-size: rem(20px);
+    color: #fff;
+    margin-bottom: rem(10px);
+  }
+
+  .experience-summary {
+    color: $xpMuted;
+    line-height: 1.7;
+    max-width: rem(720px);
+  }
+
+  .experience-stats {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(14px);
+    margin-top: rem(28px);
+
+    li {
+      background: $xpSurface;
+      border: 1px solid $xpLine;
+      border-radius: 12px;
+      padding: rem(16px) rem(20px);
+      min-width: rem(170px);
+    }
+
+    strong {
+      display: block;
+      color: #fff;
+      font-size: rem(32px);
+      line-height: 1;
+    }
+
+    span {
+      color: $xpMuted;
+      font-size: rem(14px);
+    }
+  }
+
+  // Timeline
+  .experience-timeline {
+    list-style: none;
+    margin-top: rem(48px);
+    padding-left: rem(28px);
+    border-left: 2px solid rgba(255, 10, 22, 0.5);
+  }
+
+  .experience-job {
+    position: relative;
+    margin-bottom: rem(22px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: rem(-36px);
+      top: rem(24px);
+      width: rem(14px);
+      height: rem(14px);
+      border-radius: 50%;
+      background: $themeColor;
+      box-shadow: 0 0 0 4px rgba(255, 10, 22, 0.2);
+    }
+  }
+
+  .experience-card {
+    background: $xpSurface;
+    border: 1px solid $xpLine;
+    border-radius: 14px;
+    padding: rem(22px) rem(24px);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+      border-color: rgba(255, 10, 22, 0.5);
+      transform: translateY(-2px);
+    }
+
+    h3 {
+      color: #fff;
+      font-size: rem(20px);
+      margin-bottom: rem(6px);
+
+      span {
+        color: $xpMuted;
+        font-weight: normal;
+      }
+    }
+
+    .experience-job-summary {
+      color: $xpMuted;
+      margin-bottom: rem(12px);
+      line-height: 1.6;
+    }
+  }
+
+  .experience-period {
+    font-size: rem(13px);
+    color: $themeColor;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: rem(6px);
+  }
+
+  .experience-highlights {
+    list-style: none;
+    margin-bottom: rem(14px);
+
+    li {
+      position: relative;
+      padding-left: rem(18px);
+      color: #e6e6e6;
+      line-height: 1.6;
+      margin-bottom: rem(6px);
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: rem(9px);
+        width: rem(6px);
+        height: rem(6px);
+        border-radius: 50%;
+        background: $themeColor;
+      }
+    }
+  }
+
+  .experience-tech,
+  .experience-skill-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6px);
+    list-style: none;
+
+    li {
+      font-size: rem(12px);
+      color: #e6e6e6;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid $xpLine;
+      border-radius: 999px;
+      padding: rem(3px) rem(10px);
+    }
+  }
+
+  .experience-subtitle {
+    color: #fff;
+    font-size: rem(26px);
+    margin: rem(56px) 0 rem(18px);
+  }
+
+  // Skills
+  .experience-skills {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(16px);
+
+    @include media(">=sm") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .experience-skill-group {
+    background: $xpSurface;
+    border: 1px solid $xpLine;
+    border-radius: 14px;
+    padding: rem(18px) rem(20px);
+
+    h4 {
+      color: #fff;
+      font-size: rem(15px);
+      margin-bottom: rem(12px);
+    }
+  }
+
+  // Education
+  .experience-education {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(16px);
+
+    @include media(">=sm") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .experience-edu-card {
+    background: $xpSurface;
+    border: 1px solid $xpLine;
+    border-radius: 14px;
+    padding: rem(18px) rem(20px);
+
+    h4 {
+      color: #fff;
+      font-size: rem(16px);
+      margin-bottom: rem(4px);
+    }
+
+    p:last-child {
+      color: $xpMuted;
+    }
+  }
 }

@@ -1,18 +1,23 @@
-<article class="project-card">
-  <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
-  <p>{{ project.summary }}</p>
-  <ul class="project-tags">
-    {% for item in project.stack %}
-      <li>{{ item }}</li>
-    {% endfor %}
-  </ul>
-  <p class="project-card-links">
+<article class="project-card" style="--project-image: url('{{ project.image | relative_url }}')">
+  <div class="project-card-body">
     {% if project.links.landing %}
-      <a href="{{ project.links.landing }}" aria-label="Landing page for {{ project.title }}">Landing</a>
+      <span class="project-badge">Live</span>
     {% endif %}
-    {% if project.links.app %}
-      <a href="{{ project.links.app }}" aria-label="App for {{ project.title }}">App</a>
-    {% endif %}
-    <a href="{{ project.url | relative_url }}" aria-label="Details for {{ project.title }}">Details →</a>
-  </p>
+    <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+    <p class="project-card-summary">{{ project.summary }}</p>
+    <ul class="project-tags" aria-label="Built with">
+      {% for item in project.stack %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p class="project-card-links">
+      {% if project.links.landing %}
+        <a href="{{ project.links.landing }}" aria-label="Landing page for {{ project.title }}">Landing</a>
+      {% endif %}
+      {% if project.links.app %}
+        <a href="{{ project.links.app }}" aria-label="App for {{ project.title }}">App</a>
+      {% endif %}
+      <a href="{{ project.url | relative_url }}" aria-label="Details for {{ project.title }}">Details →</a>
+    </p>
+  </div>
 </article>
