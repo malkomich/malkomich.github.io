@@ -1,0 +1,132 @@
+# Source: the resume. Client names are left out on purpose.
+headline: Senior Backend Software Engineer
+years: "10+"
+summary: >
+  Designing and developing distributed systems, microservices and high-performance APIs.
+  Specialized in Java and the Spring ecosystem, event-driven architectures and complex
+  system integrations, with a focus on performance, reliability and scalable backends.
+
+# Competencies, grouped as on the resume.
+skills:
+  - group: Core backend
+    items:
+      - Java
+      - Spring Boot
+      - Vert.x
+      - Quarkus
+      - Reactive programming
+      - Concurrency
+  - group: Architecture
+    items:
+      - System design
+      - Domain-driven design
+      - Microservices
+      - REST APIs
+      - Event-driven architecture
+      - Apache Kafka
+  - group: Data
+    items:
+      - PostgreSQL
+      - MySQL
+      - MongoDB
+      - Oracle DB
+  - group: Cloud and DevOps
+    items:
+      - Docker
+      - Kubernetes
+      - Google Cloud
+      - OpenShift
+      - GitLab CI
+      - GitHub Actions
+      - Jenkins
+      - Ansible
+  - group: Tools and practices
+    items:
+      - Git
+      - Maven
+      - Gradle
+      - Shell scripting
+      - Dynatrace
+      - Kibana
+  - group: Frontend
+    items:
+      - JavaScript
+      - TypeScript
+      - Vue
+      - Angular
+
+# Work experience, most recent first.
+jobs:
+  - role: Senior Software Engineer
+    company: Plexus
+    period: Sep 2026 – Present
+    summary: Backend services for an enterprise export logistics platform covering multimodal transport, warehouse management and shipment operations.
+    highlights:
+      - Event-driven distributed systems and integrations with Kafka, IBM MQ and RabbitMQ.
+      - Clean code standards, automated testing, peer reviews and security analysis.
+    stack: [Java, Spring, Kafka, IBM MQ, RabbitMQ, DB2, MongoDB, Docker, GitHub Actions, Grafana, SonarQube]
+
+  - role: Senior Software Engineer, Backend
+    company: Utimaco
+    period: Jun 2024 – Aug 2026
+    summary: High-performance cryptographic REST APIs for encryption, decryption, hashing, digital signatures and verification.
+    highlights:
+      - Java services integrated with native C/C++ cryptographic libraries and Hardware Security Modules, using the Java Foreign Function & Memory API.
+      - Reactive backend services with Spring WebFlux, tuned for performance and resource usage.
+      - Automated testing and CI/CD pipelines to improve reliability and deployment speed.
+    stack: [Java, Spring WebFlux, Python, Microservices, REST, PostgreSQL, GitLab CI, Docker, OpenAPI, Cryptography, BDD]
+
+  - role: Senior Software Engineer, Backend
+    company: Sngular
+    period: Jan 2019 – Jan 2024
+    summary: Distributed backend services supporting real-time product and account opening workflows.
+    highlights:
+      - Event-driven integrations with Java, Spring and Apache Kafka to orchestrate asynchronous business processes.
+      - Backend operations and batch processing automated with Python.
+      - Contributed to system reliability, code quality and technical mentoring.
+    stack: [Java, Spring, Kafka, Python, Microservices, REST, MongoDB, SQL, Jenkins, OpenShift, Docker, Kubernetes, Dynatrace, Kibana]
+
+  - role: Backend Software Engineer
+    company: Neoris
+    period: Sep 2018 – Dec 2018
+    summary: Critical backend services for a health platform.
+    highlights:
+      - Automated testing and customer-driven solutions to improve software quality.
+    stack: [Java, Spring, Microservices, REST, Oracle DB]
+
+  - role: Full Stack Developer
+    company: Iplusdinnova
+    period: Jun 2017 – Sep 2018
+    summary: Architecture of a modular tourism platform based on microservices, using Java, Google Cloud and Kubernetes.
+    highlights:
+      - Python automation scripts and CI/CD pipelines with Ansible and GitLab CI.
+    stack: [Java, Spring, Vert.x, Python, JavaScript, TypeScript, Microservices, REST, MongoDB, Ansible, Google Cloud, Kubernetes]
+
+  - role: Software Developer
+    company: Undanet
+    period: Nov 2016 – Jun 2017
+    summary: Backend APIs, authentication and security mechanisms for a nutrition platform.
+    highlights:
+      - Contributed to the architecture and development of a data-driven geomarketing platform.
+    stack: [Java, Spring, JavaScript, TypeScript, Microservices, REST, MongoDB, SQL]
+
+  - role: Software Engineer Intern
+    company: Solid Gear
+    period: Feb 2016 – Aug 2016
+    summary: Contributed to the ownCloud Android application and its backend REST services.
+    highlights:
+      - Participated in open-source community development and mobile application projects.
+    stack: [Java, Spring, Kotlin, JavaScript, Microservices, REST, MongoDB, SQL]
+
+education:
+  - school: Universidad de Valladolid
+    degree: Bachelor's in Computer Engineering
+    period: Sep 2010 – Jul 2016
+  - school: CISE
+    degree: Entrepreneur bootcamp
+    period: 2017 – 2018
+
+certifications:
+  - name: Cloud Architecture with Google Cloud
+    issuer: Coursera
+    period: Nov 2019 – Mar 2020

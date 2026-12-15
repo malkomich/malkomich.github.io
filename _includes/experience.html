@@ -1,0 +1,69 @@
+{% assign xp = site.data.experience %}
+<section class="experience-section" id="experience" aria-labelledby="experience-title">
+  <div class="experience-inner">
+    <p class="experience-eyebrow">Career</p>
+    <h2 id="experience-title">Experience</h2>
+    <p class="experience-headline">{{ xp.headline }}</p>
+    <p class="experience-summary">{{ xp.summary }}</p>
+
+    <ul class="experience-stats">
+      <li><strong>{{ xp.years }}</strong><span>years building backend systems</span></li>
+      <li><strong>{{ xp.jobs | size }}</strong><span>roles</span></li>
+      <li><strong>{{ site.projects | size }}</strong><span>products in this portfolio</span></li>
+    </ul>
+
+    <ol class="experience-timeline">
+      {% for job in xp.jobs %}
+        <li class="experience-job">
+          <article class="experience-card">
+            <p class="experience-period">{{ job.period }}</p>
+            <h3>{{ job.role }} <span>at {{ job.company }}</span></h3>
+            <p class="experience-job-summary">{{ job.summary }}</p>
+            <ul class="experience-highlights">
+              {% for item in job.highlights %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            <ul class="experience-tech" aria-label="Technologies used at {{ job.company }}">
+              {% for item in job.stack %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <h3 class="experience-subtitle" id="skills">Skills</h3>
+    <div class="experience-skills">
+      {% for group in xp.skills %}
+        <section class="experience-skill-group">
+          <h4>{{ group.group }}</h4>
+          <ul>
+            {% for item in group.items %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+
+    <h3 class="experience-subtitle" id="education">Education and certifications</h3>
+    <div class="experience-education">
+      {% for item in xp.education %}
+        <article class="experience-edu-card">
+          <p class="experience-period">{{ item.period }}</p>
+          <h4>{{ item.degree }}</h4>
+          <p>{{ item.school }}</p>
+        </article>
+      {% endfor %}
+      {% for item in xp.certifications %}
+        <article class="experience-edu-card">
+          <p class="experience-period">{{ item.period }}</p>
+          <h4>{{ item.name }}</h4>
+          <p>{{ item.issuer }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

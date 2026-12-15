@@ -34,6 +34,7 @@ A robust CI flow needs to run automated unit, integration, and API tests on ever
 
 Here's what this looks like in practice with Java and Spring Boot. I'm showing you a complete `GitHub Actions` workflow because the sequence matters as much as the individual steps. You want to check out the code, set up your JDK, restore caches to speed up builds, run linting to catch style violations, execute tests with coverage tracking, and finally build the application:
 
+{% raw %}
 ```yaml
 name: CI
 on: [push, pull_request]
@@ -68,6 +69,7 @@ jobs:
           name: code-coverage-report
           path: target/site/jacoco/index.html
 ```
+{% endraw %}
 
 What makes this production-grade isn't any single step, it's how failures in any lint, formatting, or test step immediately block the PR. This removes manual review burden and builds trust in your main branch. You're essentially creating a machine that enforces standards better than any human reviewer could.
 
@@ -91,6 +93,7 @@ Environment isolation matters more than most teams realize. Keep your environmen
 
 Here's a practical deployment pipeline that handles both staging and production. The workflow triggers on pushes to main for staging deployments and on version tags for production releases. Notice how we use GitHub's environment feature to manage secrets and approvals differently for each target:
 
+{% raw %}
 ```yaml
 name: CD
 on:
@@ -121,6 +124,7 @@ jobs:
           DEPLOY_ENV: ${{ github.ref_name == 'main' && 'staging' || 'production' }}
           # Set other secrets as needed
 ```
+{% endraw %}
 
 This approach ensures your environments stay isolated, with secrets injected for the right context. The deployment script can be as simple or complex as your infrastructure requires; the key is that it's automated, repeatable, and environment-aware. In my experience, teams that nail this pattern ship faster and sleep better. **NEVER** hard-code credentials or use the same config for both environments, this is how production databases disappear or get corrupted.
 
@@ -136,6 +140,7 @@ Linters like Checkstyle for Java or ESLint for JavaScript catch style violations
 
 Integrating SonarQube into your CI pipeline transforms it from a nice-to-have dashboard into an enforcement mechanism. You'll typically run a SonarQube server, either cloud-hosted or self-hosted, and store your authentication token in GitHub Secrets. The actual integration is straightforward:
 
+{% raw %}
 ```yaml
 - name: SonarQube Scan
   uses: SonarSource/sonarcloud-github-action@master
@@ -144,6 +149,7 @@ Integrating SonarQube into your CI pipeline transforms it from a nice-to-have da
     projectKey: my-org_my-project
     token: ${{ secrets.SONAR_TOKEN }}
 ```
+{% endraw %}
 
 The magic happens when you configure quality gates; rules like zero new code duplication, no critical vulnerabilities, and minimum 80% test coverage for new code. Set your workflow to fail if quality gates aren't met. This builds trust in your main branch and prevents the gradual slide toward tech debt hell that I've seen consume too many teams. Quality gates work because they're automatic, objective, and impossible to bypass without leaving an audit trail.
 
@@ -219,6 +225,7 @@ For Spring Boot REST APIs, generating OpenAPI or Swagger specs on every build en
 
 The implementation is simpler than you might expect. Generate the OpenAPI specification as part of your build process, then publish it to a documentation site:
 
+{% raw %}
 ```yaml
 - name: Generate OpenAPI Docs
   run: mvn springdoc-openapi:generate
@@ -229,6 +236,7 @@ The implementation is simpler than you might expect. Generate the OpenAPI specif
     publish_dir: ./target/generated-docs
     publish_branch: gh-pages
 ```
+{% endraw %}
 
 The trick is never depending on developers to remember manual steps. Let the pipeline enforce contract accuracy through automation. Similarly, use tools like MkDocs for prose documentation or Javadoc for code references, and automate artifact uploads. In my experience, teams with automated documentation spend less time answering "how do I call this endpoint" questions and more time building features.
 
@@ -242,6 +250,7 @@ Wire your pipeline to the channels you already use, whether that's Slack, Micros
 
 Store webhook URLs as secrets and send contextual notifications. Success notifications confirm deployments completed and provide links to monitoring dashboards. Failure notifications tag responsible engineers and include error logs. Promotion notifications celebrate when code moves from staging to production:
 
+{% raw %}
 ```yaml
 - name: Notify Slack
   uses: slackapi/slack-github-action@v3.0.2
@@ -253,6 +262,7 @@ Store webhook URLs as secrets and send contextual notifications. Success notific
         "text": "✅ Deployment to ${{ env.DEPLOY_ENV }} succeeded for commit ${{ github.sha }}"
       }
 ```
+{% endraw %}
 
 The sophistication can grow with your needs. Advanced implementations send different notifications for failures versus successes, include deployment metrics like duration and size, and create threads for ongoing incidents. The goal is making your pipeline observable without creating alert fatigue.
 
