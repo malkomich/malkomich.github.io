@@ -8,11 +8,11 @@
   </ul>
   <p class="project-card-links">
     {% if project.links.landing %}
-      <a href="{{ project.links.landing }}">Landing</a>
+      <a href="{{ project.links.landing }}" aria-label="Landing page for {{ project.title }}">Landing</a>
     {% endif %}
     {% if project.links.app %}
-      <a href="{{ project.links.app }}">App</a>
+      <a href="{{ project.links.app }}" aria-label="App for {{ project.title }}">App</a>
     {% endif %}
-    <a href="{{ project.url | relative_url }}">Details →</a>
+    <a href="{{ project.url | relative_url }}" aria-label="Details for {{ project.title }}">Details →</a>
   </p>
 </article>

@@ -1,3 +1,6 @@
+// The theme red gives 3.96:1 with white text; this shade reaches WCAG AA (4.5:1).
+$projectAccent: darken($themeColor, 6%);
+
 .projects-page,
 .project-page {
   @include center(rem(960px));
@@ -53,6 +56,10 @@
     display: flex;
     gap: rem(16px);
     font-weight: bold;
+
+    a {
+      color: $projectAccent;
+    }
   }
 
   .project-back {
@@ -76,7 +83,7 @@
   .project-button {
     display: inline-block;
     padding: rem(10px) rem(18px);
-    background: $themeColor;
+    background: $projectAccent;
     color: #fff;
     border-radius: 4px;
     text-decoration: none;

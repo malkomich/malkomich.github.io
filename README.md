@@ -1,16 +1,22 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/38ae83e3-75f3-4f94-8611-283c580b9ac0/deploy-status)](https://app.netlify.com/sites/malkomich/deploys)
-[![Node](https://img.shields.io/badge/Node-13.5.0-informational.svg?style=for-the-badge&logo=node.js)](https://nodejs.org/es/)
-[![NPM](https://img.shields.io/badge/NPM-6.14.4-informational.svg?style=for-the-badge&logo=npm)](https://www.npmjs.com/)
+[![Node](https://img.shields.io/badge/Node-22-informational.svg?style=for-the-badge&logo=node.js)](https://nodejs.org/es/)
 [![Jekyll](https://img.shields.io/badge/Jekyll-%3E%3D%203.8.6-informational.svg?style=for-the-badge&logo=jekyll&logoColor=critical)](https://jekyllrb.com/)
 [![Jekflix](https://img.shields.io/badge/Jekflix-3.1.0-informational?style=for-the-badge&logo=github&logoColor=black)](https://github.com/thiagorossener/jekflix-template)
 
 ### Run steps
 
+Versions: Node 22 (`.nvmrc`), Ruby 3.2 (`.ruby-version`), Yarn 1 (`yarn.lock`).
+
 1. [Install Ruby with Dev Toolkit](https://rubyinstaller.org/downloads/) (Need permissions on Ruby installation folder)
 2. *ONLY WINDOWS* - `ridk install`: Install [MSYS2](https://www.msys2.org/) if not done in previous step (Need permissions on the installation folder)
-3. `npm i`: Install dependencies
-4. `npm run build`: Build Jekyll blog
-5. `npm run dev`: Run blog
+3. `yarn install --frozen-lockfile`: Install Node dependencies and Ruby gems (`preinstall` runs `bundle install`)
+4. `yarn build`: Build the site. This is the command Netlify runs for every deploy preview, so run it before pushing.
+5. `yarn dev`: Run the blog with live reload
+
+### Site configuration
+
+- Edit `src/yml/*.yml` (site, social, posts, advanced). `gulp build` generates the root `_config.yml` from them, so do not edit the root file by hand.
+- `yarn build` runs `gulp build`, which also optimizes the images in `assets/img/` in place. Revert the image files you did not change before committing.
 
 ### Create new Post
 

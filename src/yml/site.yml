@@ -22,6 +22,8 @@ tags:
 menu:
   - title: Blog
     url: /blog
+  - title: Projects
+    url: /projects/
   - title: About
     url: /about
   - title: Contact
