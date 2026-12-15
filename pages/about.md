@@ -1,14 +1,9 @@
 ---
 layout: page
 menu: true
-date: 2020-06-02 15:55:34
 title: About
 permalink: /about/
-description: About page for a software engineer
-tags:
-  - software
-  - engineer
-  - developer
+description: Juan Carlos Gonzalez, senior backend software engineer specialized in Java, distributed systems and event-driven architectures.
 ---
 <img class="img-rounded" src="/assets/img/uploads/img_20170628_075923.jpg" alt="Juan Carlos Gonzalez" width="200">
 
@@ -23,3 +18,5 @@ I trust in software innovation as the tool that will empower scientists, to lead
 In my second life ... I love to travel, mainly to places rich in nature. So I love nature, getting lost in the mountains and feeling nothing but the sound of the wind and the swaying of the trees above me. Big fan of Breaking Bad, Walking Dead and war films. Beginner surfer & snowboarder. Married with an awesome and inspiring woman.
 
 *"When there is a storm the birds hide... but the eagles fly higher"*
+
+{% include experience.html %}

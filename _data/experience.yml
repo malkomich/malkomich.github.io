@@ -1,0 +1,55 @@
+# Work experience, most recent first. Client names are left out on purpose.
+jobs:
+  - role: Senior Software Engineer
+    company: Plexus
+    period: Sep 2026 – Present
+    summary: Backend services for an enterprise export logistics platform covering multimodal transport, warehouse management and shipment operations.
+    highlights:
+      - Event-driven distributed systems and integrations with Kafka, IBM MQ and RabbitMQ.
+      - Clean code standards, automated testing, peer reviews and security analysis.
+
+  - role: Senior Software Engineer, Backend
+    company: Utimaco
+    period: Jun 2024 – Aug 2026
+    summary: High-performance cryptographic REST APIs for encryption, decryption, hashing, digital signatures and verification.
+    highlights:
+      - Java services integrated with native C/C++ cryptographic libraries and Hardware Security Modules, using the Java Foreign Function & Memory API.
+      - Reactive backend services with Spring WebFlux, tuned for performance and resource usage.
+      - Automated testing and CI/CD pipelines to improve reliability and deployment speed.
+
+  - role: Senior Software Engineer, Backend
+    company: Sngular
+    period: Jan 2019 – Jan 2024
+    summary: Distributed backend services supporting real-time product and account opening workflows.
+    highlights:
+      - Event-driven integrations with Java, Spring and Apache Kafka to orchestrate asynchronous business processes.
+      - Backend operations and batch processing automated with Python.
+      - Contributed to system reliability, code quality and technical mentoring.
+
+  - role: Backend Software Engineer
+    company: Neoris
+    period: Sep 2018 – Dec 2018
+    summary: Critical backend services for a health platform.
+    highlights:
+      - Automated testing and customer-driven solutions to improve software quality.
+
+  - role: Full Stack Developer
+    company: Iplusdinnova
+    period: Jun 2017 – Sep 2018
+    summary: Architecture of a modular tourism platform based on microservices, using Java, Google Cloud and Kubernetes.
+    highlights:
+      - Python automation scripts and CI/CD pipelines with Ansible and GitLab CI.
+
+  - role: Software Developer
+    company: Undanet
+    period: Nov 2016 – Jun 2017
+    summary: Backend APIs, authentication and security mechanisms for a nutrition platform.
+    highlights:
+      - Contributed to the architecture and development of a data-driven geomarketing platform.
+
+  - role: Software Engineer Intern
+    company: Solid Gear
+    period: Feb 2016 – Aug 2016
+    summary: Contributed to the ownCloud Android application and its backend REST services.
+    highlights:
+      - Participated in open-source community development and mobile application projects.

@@ -1,0 +1,17 @@
+<section class="experience">
+  <h2>Experience</h2>
+  <ol class="experience-timeline">
+    {% for job in site.data.experience.jobs %}
+      <li class="experience-job">
+        <p class="experience-period">{{ job.period }}</p>
+        <h3>{{ job.role }} <span>· {{ job.company }}</span></h3>
+        <p>{{ job.summary }}</p>
+        <ul>
+          {% for item in job.highlights %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

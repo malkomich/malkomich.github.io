@@ -1,0 +1,18 @@
+<article class="project-card">
+  <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
+  <p>{{ project.summary }}</p>
+  <ul class="project-tags">
+    {% for item in project.stack %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+  <p class="project-card-links">
+    {% if project.links.landing %}
+      <a href="{{ project.links.landing }}">Landing</a>
+    {% endif %}
+    {% if project.links.app %}
+      <a href="{{ project.links.app }}">App</a>
+    {% endif %}
+    <a href="{{ project.url | relative_url }}">Details →</a>
+  </p>
+</article>

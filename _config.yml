@@ -23,6 +23,8 @@ tags:
 menu:
   - title: Blog
     url: /blog
+  - title: Projects
+    url: /projects/
   - title: About
     url: /about
   - title: Contact
@@ -68,6 +70,9 @@ permalink: /:title/
 collections:
   authors:
     output: true
+  projects:
+    output: true
+    permalink: /projects/:name/
 paginate_path: "/page/:num/"
 show_get_theme_btn: true
 

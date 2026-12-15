@@ -1,0 +1,41 @@
+---
+layout: page
+---
+
+<article class="project-page">
+  <p class="project-back"><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+
+  <h1>{{ page.title }}</h1>
+  <p class="project-summary">{{ page.summary }}</p>
+
+  {% if page.links.landing or page.links.app %}
+    <p class="project-actions">
+      {% if page.links.landing %}
+        <a class="project-button" href="{{ page.links.landing }}">Visit the landing</a>
+      {% endif %}
+      {% if page.links.app %}
+        <a class="project-button" href="{{ page.links.app }}">Get the app</a>
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if page.highlights %}
+    <h2>What it does</h2>
+    <ul class="project-highlights">
+      {% for item in page.highlights %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if page.stack %}
+    <h2>Built with</h2>
+    <ul class="project-tags">
+      {% for item in page.stack %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {{ content }}
+</article>

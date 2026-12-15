@@ -1,0 +1,55 @@
+.experience {
+  margin-top: rem(40px);
+
+  @include media(">=sm") {
+    @include center(rem(800px));
+  }
+}
+
+.experience-timeline {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid $lightGray;
+  margin-left: rem(6px);
+}
+
+.experience-job {
+  position: relative;
+  padding: 0 0 rem(24px) rem(24px);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: rem(-7px);
+    top: rem(6px);
+    width: rem(12px);
+    height: rem(12px);
+    border-radius: 50%;
+    background: $themeColor;
+  }
+
+  h3 {
+    margin-bottom: rem(6px);
+
+    span {
+      font-weight: normal;
+      color: #666;
+    }
+  }
+
+  p {
+    margin-bottom: rem(8px);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: rem(20px);
+    max-width: none;
+  }
+}
+
+.experience-period {
+  font-size: rem(14px);
+  color: #999;
+  margin-bottom: rem(4px);
+}
